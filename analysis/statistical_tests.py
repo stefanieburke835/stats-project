@@ -12,7 +12,12 @@ DB_PATH = ROOT / "rideshare.db"
 
 
 def chi_squared_status_by_day(trips: pd.DataFrame) -> dict:
-    table = pd.crosstab(trips["day_type"], trips["status"])
+    analysis_trips = trips.loc[trips["status"].isin(["completed", "cancelled"])].copy()
+    print(
+        f"Day-type chi-square filter: n={len(analysis_trips)}, "
+        f"dropped={len(trips) - len(analysis_trips)}"
+    )
+    table = pd.crosstab(analysis_trips["day_type"], analysis_trips["status"])
     chi2, p_value, dof, expected = stats.chi2_contingency(table)
     return {
         "test": "day_type vs status",
@@ -24,7 +29,15 @@ def chi_squared_status_by_day(trips: pd.DataFrame) -> dict:
 
 
 def chi_squared_status_by_time(trips: pd.DataFrame) -> dict:
-    table = pd.crosstab(trips["time_window"].astype("string"), trips["status"])
+    analysis_trips = trips.loc[trips["status"].isin(["completed", "cancelled"])].copy()
+    print(
+        f"Time-window chi-square filter: n={len(analysis_trips)}, "
+        f"dropped={len(trips) - len(analysis_trips)}"
+    )
+    table = pd.crosstab(
+        analysis_trips["time_window"].astype("string"),
+        analysis_trips["status"],
+    )
     chi2, p_value, dof, expected = stats.chi2_contingency(table)
     return {
         "test": "time_window vs status",

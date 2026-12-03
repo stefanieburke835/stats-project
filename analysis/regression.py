@@ -3,7 +3,8 @@ from pathlib import Path
 
 import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestRegressor, ExtraTreesRegressor
+from sklearn.ensemble import RandomForestRegressor, ExtraTreesRegressor, GradientBoostingRegressor
+from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
@@ -68,8 +69,7 @@ def main() -> None:
     }
 
     candidates = [
-        ("random_forest", RandomForestRegressor(n_estimators=200, random_state=42, n_jobs=-1)),
-        ("extra_trees", ExtraTreesRegressor(n_estimators=200, random_state=42, n_jobs=-1)),
+        ("linear", LinearRegression()),
     ]
     evaluations = {
         name: evaluate(model, X, y)
@@ -81,7 +81,13 @@ def main() -> None:
     results = json.loads(results_path.read_text(encoding="utf-8"))
     results["regression"] = {
         "baseline": baseline,
-        "models": evaluations,
+        "model": evaluations["linear"],
+        "model_name": "Linear regression",
+        "target": "total_fare",
+        "predictors": ["distance_km", "surge_multiplier", "day_type", "pickup_zone"],
+        "train_test_split": "80/20",
+        "random_state": 42,
+        "limitations": "Retrospective fare prediction; predictors may be measured or realized after the trip.",
     }
     results_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
 

@@ -28,9 +28,9 @@
   },
   "cancellation": {
     "test": "day_type vs status",
-    "chi2": 1.658542193663013,
-    "p_value": 0.43636723989256,
-    "degrees_of_freedom": 2,
+    "chi2": 0.00013697121827415437,
+    "p_value": 0.99066219486744,
+    "degrees_of_freedom": 1,
     "table": {
       "cancelled": {
         "Weekday": 2127,
@@ -39,18 +39,14 @@
       "completed": {
         "Weekday": 12062,
         "Weekend": 4765
-      },
-      "in_progress": {
-        "Weekday": 140,
-        "Weekend": 67
       }
     }
   },
   "status_by_time": {
     "test": "time_window vs status",
-    "chi2": 10.678617756702293,
-    "p_value": 0.22058236396474756,
-    "degrees_of_freedom": 8,
+    "chi2": 7.38968108859312,
+    "p_value": 0.11667343563874262,
+    "degrees_of_freedom": 4,
     "table": {
       "cancelled": {
         "Afternoon": 599,
@@ -65,14 +61,30 @@
         "Late evening": 2093,
         "Morning": 4231,
         "Night": 4206
-      },
-      "in_progress": {
-        "Afternoon": 49,
-        "Evening": 29,
-        "Late evening": 31,
-        "Morning": 50,
-        "Night": 48
       }
     }
+  },
+  "regression": {
+    "baseline": {
+      "r2": -0.0003484593322895524,
+      "mae": 18.272371660031567,
+      "rmse": 25.303266167499594
+    },
+    "model": {
+      "r2": 0.8789674561004088,
+      "mae": 5.76081953924173,
+      "rmse": 8.801405105022724
+    },
+    "model_name": "Linear regression",
+    "target": "total_fare",
+    "predictors": [
+      "distance_km",
+      "surge_multiplier",
+      "day_type",
+      "pickup_zone"
+    ],
+    "train_test_split": "80/20",
+    "random_state": 42,
+    "limitations": "Retrospective fare prediction; predictors may be measured or realized after the trip."
   }
 }

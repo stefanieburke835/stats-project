@@ -25,7 +25,7 @@ def load_data() -> tuple[pd.DataFrame, pd.DataFrame]:
 def clean_trips(trips: pd.DataFrame, locations: pd.DataFrame) -> pd.DataFrame:
     trips = trips.copy()
     trips["requested_at"] = pd.to_datetime(trips["requested_at"], errors="coerce")
-    trips["day_type"] = trips["requested_at"].dt.weekday.map(
+    trips["day_type"] = trips["requested_at"].dt.day_of_week.map(
         lambda value: "Weekend" if value >= 5 else "Weekday"
     )
     hour = trips["requested_at"].dt.hour

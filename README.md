@@ -2,9 +2,9 @@
 
 **Author:** James Labadorf
 
-**Business question:** [Replace with your one business question]  
-**Segment:** [Replace with your exact segment definition]  
-**Live dashboard:** [Add your `streamlit.app` link here]
+**Business question:** Do weekday and weekend ride requests, fares, and cancellations differ for Metro Mobility, and how might summary-level demand assumptions affect estimated operations and revenue?  
+**Segment:** All 20,000 Metro Mobility ride requests recorded in `rideshare.db`, with completed-trip-only fare analysis.  
+**Live dashboard:** Run locally with `streamlit run app.py`
 
 ## How to re-run this project
 
