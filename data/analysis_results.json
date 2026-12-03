@@ -1,0 +1,78 @@
+{
+  "baseline": {
+    "total_requests": 20000,
+    "completed_rides": 16827,
+    "cancelled_rides": 2966,
+    "in_progress_rides": 207,
+    "mean_completed_fare": 35.929750995424016,
+    "completed_fare_sd": 26.441414127846357
+  },
+  "demand": {
+    "weekday_requests": 14329,
+    "weekend_requests": 5671,
+    "weekday_average_per_day": 22.044615384615383,
+    "weekend_average_per_day": 21.727969348659006,
+    "t_statistic": 0.9030334789538135,
+    "p_value": 0.3670075416173768
+  },
+  "fare": {
+    "weekday_completed": 12062,
+    "weekend_completed": 4765,
+    "weekday_average": 37.51664234786934,
+    "weekend_average": 31.912734522560335,
+    "difference": 5.603907825309008,
+    "t_statistic": 13.877441528493318,
+    "p_value": 1.9851518924553196e-43,
+    "above_40": 5630,
+    "above_40_rate": 0.3345813276282166
+  },
+  "cancellation": {
+    "test": "day_type vs status",
+    "chi2": 1.658542193663013,
+    "p_value": 0.43636723989256,
+    "degrees_of_freedom": 2,
+    "table": {
+      "cancelled": {
+        "Weekday": 2127,
+        "Weekend": 839
+      },
+      "completed": {
+        "Weekday": 12062,
+        "Weekend": 4765
+      },
+      "in_progress": {
+        "Weekday": 140,
+        "Weekend": 67
+      }
+    }
+  },
+  "status_by_time": {
+    "test": "time_window vs status",
+    "chi2": 10.678617756702293,
+    "p_value": 0.22058236396474756,
+    "degrees_of_freedom": 8,
+    "table": {
+      "cancelled": {
+        "Afternoon": 599,
+        "Evening": 532,
+        "Late evening": 393,
+        "Morning": 689,
+        "Night": 753
+      },
+      "completed": {
+        "Afternoon": 3472,
+        "Evening": 2825,
+        "Late evening": 2093,
+        "Morning": 4231,
+        "Night": 4206
+      },
+      "in_progress": {
+        "Afternoon": 49,
+        "Evening": 29,
+        "Late evening": 31,
+        "Morning": 50,
+        "Night": 48
+      }
+    }
+  }
+}
