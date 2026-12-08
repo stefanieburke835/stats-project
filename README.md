@@ -31,9 +31,11 @@ The dashboard uses aggregated findings from the project. Its what-if controls re
    ```bash
    pip install -r requirements.txt
    ```
-3. Run the saved SQL queries in `queries/` against the course RideShare database (read-only).
-4. Run the analysis scripts in `analysis/` in order to reproduce your tests, models, and `data/` outputs.
-5. Launch the dashboard:
+3. Before analysis, run `queries/baseline_reproduction.sql` against the course RideShare database
+   in read-only mode. It verifies the completed-trip count, mean fare, and sample standard deviation.
+4. Run the other saved SQL queries in `queries/` against the read-only database.
+5. Run the analysis scripts in `analysis/` in order to reproduce your tests, models, and `data/` outputs.
+6. Launch the dashboard:
    ```bash
    streamlit run app.py
    ```

@@ -187,7 +187,7 @@
       color: colors.blueLight,
     });
     byId("fare-sample-sizes").textContent =
-      `n = ${actual.weekdays.completed.toLocaleString("en-US")} / ${actual.weekends.completed.toLocaleString("en-US")}`;
+      `Weekday n = ${actual.weekdays.completed.toLocaleString("en-US")} · Weekend n = ${actual.weekends.completed.toLocaleString("en-US")}`;
     byId("fare-difference").textContent =
       `${money(actual.weekdays.averageFare - actual.weekends.averageFare)} higher`;
     byId("status-chart").innerHTML = stackedChart([

@@ -1,4 +1,5 @@
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -33,13 +34,25 @@ st.markdown(
 
 results = json.loads((DATA_PATH / "analysis_results.json").read_text(encoding="utf-8"))
 trips = pd.read_csv(DATA_PATH / "cleaned_trips.csv")
+trips["requested_at"] = pd.to_datetime(trips["requested_at"])
 completed = trips.loc[trips["status"].eq("completed")].copy()
+baseline = results["baseline"]
+fare = results["fare"]
+daily_request_counts = trips.groupby(
+    [trips["requested_at"].dt.date, "day_type"]
+).size().reset_index(name="requests")
+weekday_days = int(daily_request_counts["day_type"].eq("Weekday").sum())
+weekend_days = int(daily_request_counts["day_type"].eq("Weekend").sum())
 
-st.title("Metro Mobility | RideShare Analytics")
-st.caption("Actual database findings and a separate hypothetical scenario model")
+st.title(f"Weekday fares averaged ${fare['difference']:.2f} more")
+st.caption(
+    f"Across {baseline['completed_rides']:,} completed trips, weekday fares averaged "
+    f"${fare['weekday_average']:.2f} versus ${fare['weekend_average']:.2f} on weekends. "
+    f"Overall baseline: ${baseline['mean_completed_fare']:.2f} "
+    f"(SD ${baseline['completed_fare_sd']:.2f})."
+)
 
 st.header("Executive Overview — Actual Data")
-baseline = results["baseline"]
 kpis = [
     ("Total ride requests", f"{baseline['total_requests']:,}"),
     ("Completed rides", f"{baseline['completed_rides']:,}"),
@@ -64,6 +77,11 @@ tab1, tab2, tab3, tab4, scenario_tab = st.tabs([
 with tab1:
     st.subheader("Do weekday and weekend ride requests differ?")
     demand = results["demand"]
+    st.caption(
+        f"Daily averages use all {len(trips):,} ride requests across "
+        f"{weekday_days + weekend_days:,} observed days "
+        f"({weekday_days:,} weekdays, {weekend_days:,} weekend days); no requests dropped."
+    )
     demand_df = pd.DataFrame({
         "Day type": ["Weekday", "Weekend"],
         "Average requests per day": [
@@ -71,7 +89,7 @@ with tab1:
             demand["weekend_average_per_day"],
         ],
         "Total requests": [demand["weekday_requests"], demand["weekend_requests"]],
-        "Days": [650, 261],
+        "Days": [weekday_days, weekend_days],
     })
     chart = alt.Chart(demand_df).mark_bar(color="#5b9bd5").encode(
         x=alt.X("Day type:N"),
@@ -87,7 +105,10 @@ with tab1:
 
 with tab2:
     st.subheader("Do completed-trip fares differ by day type?")
-    fare = results["fare"]
+    st.caption(
+        f"Completed-trip filter: n = {len(completed):,}; "
+        f"{len(trips) - len(completed):,} of {len(trips):,} requests excluded."
+    )
     fare_df = pd.DataFrame({
         "Day type": ["Weekday", "Weekend"],
         "Average fare": [fare["weekday_average"], fare["weekend_average"]],
@@ -110,6 +131,13 @@ with tab2:
 with tab3:
     st.subheader("Are cancellation patterns associated with day type or time window?")
     cancellation_table = results["cancellation"]["table"]
+    chi_square_n = sum(
+        sum(day_counts.values()) for day_counts in cancellation_table.values()
+    )
+    st.caption(
+        "Both chi-square tests compare completed and cancelled rides: "
+        f"n = {chi_square_n:,}; {len(trips) - chi_square_n:,} in-progress requests excluded."
+    )
     cancel_df = pd.DataFrame([
         {"Day type": day_type, "Status": status, "Trips": count}
         for status, days in cancellation_table.items()
@@ -131,6 +159,17 @@ with tab4:
     st.subheader("How accurately can completed-trip fares be predicted?")
     regression = results["regression"]
     model = regression["model"]
+    regression_rows = completed.dropna(
+        subset=regression["predictors"] + [regression["target"]]
+    )
+    test_size = math.ceil(len(regression_rows) * 0.20)
+    st.caption(
+        f"Completed-trip filter: n = {len(completed):,}; "
+        f"{len(trips) - len(completed):,} requests excluded. "
+        f"Complete-case regression filter: n = {len(regression_rows):,}; "
+        f"{len(completed) - len(regression_rows):,} rows dropped; "
+        f"held-out test set n = {test_size:,}."
+    )
     c1, c2, c3 = st.columns(3)
     c1.metric("Regression R²", f"{model['r2']:.3f}")
     c2.metric("Regression MAE", f"${model['mae']:.2f}")

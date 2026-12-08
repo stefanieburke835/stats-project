@@ -97,6 +97,7 @@ h1, h2, h3, p { margin-top: 0; }
 .stats-table td { padding: 8px 10px; border-top: 1px solid #edf1f4; color: #526a7c; }
 .stats-table tbody tr:first-child td { border-top: 0; }
 .stats-table tbody tr:last-child td { color: var(--ink); font-weight: 600; }
+.sample-note { margin: 10px 1px 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
 .model-card { padding: 27px 28px 20px; background: #f8fbfd; }
 .model-intro h3 { margin: 8px 0; font: 700 18px 'Manrope', sans-serif; }
 .model-intro p { margin: 0; color: var(--muted); font-size: 11px; }

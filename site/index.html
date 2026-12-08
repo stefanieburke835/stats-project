@@ -29,12 +29,12 @@
       <section class="hero" id="overview">
         <div>
           <div class="eyebrow"><span class="live-dot"></span> BUSINESS INTELLIGENCE · 2022—2024</div>
-          <h1>Ride patterns,<br><span>made clearer.</span></h1>
-          <p>Explore how demand, fares, and cancellations vary across the week — then model what could happen if assumptions change.</p>
+          <h1>Weekday fares averaged<br><span>$5.60 more.</span></h1>
+          <p>Across 16,827 completed trips, weekday fares averaged $37.52 versus $31.91 on weekends (Welch’s p &lt; 0.001). The overall baseline was $35.93 (SD $26.44).</p>
         </div>
         <div class="hero-aside">
           <span class="hero-icon" aria-hidden="true">↗</span>
-          <p>20,000 ride requests<br><strong>4 analytical perspectives</strong></p>
+          <p>20,000 ride requests<br><strong>16,827 completed trips</strong></p>
           <span class="hero-footnote">Source: Metro Mobility ride records</span>
         </div>
       </section>
@@ -58,11 +58,12 @@
             <div id="demand-chart" class="chart" role="img" aria-label="Bar chart comparing average requests per weekday and weekend day"></div>
             <div class="chart-legend"><span><i class="legend-blue"></i> Average ride requests</span><span>Weekdays 650 days · Weekends 261 days</span></div>
             <div id="demand-table" class="stats-table-wrap"></div>
+            <p class="sample-note">Daily averages include all 20,000 requests across 911 observed days; no requests were dropped.</p>
           </article>
           <article class="card insight-card">
             <span class="insight-icon">≈</span><span class="section-kicker">NO SIGNIFICANT DIFFERENCE</span>
             <div class="insight-numbers"><div><strong>22.04</strong><span>Weekday avg.</span></div><span class="compare-arrow">vs</span><div><strong>21.73</strong><span>Weekend avg.</span></div></div>
-            <div class="test-result"><span>Welch’s t-test</span><strong>p = 0.367</strong></div>
+            <div class="test-result"><span>Welch’s t-test · 650 vs 261 days</span><strong>p = 0.367</strong></div>
             <p>The data does not show a statistically significant difference in average daily requests. The observed averages are close.</p>
             <div class="next-step"><strong>What to do next</strong><span>Don’t shift driver capacity based on weekday versus weekend alone. Check demand by hour and pickup area to find more actionable peaks.</span></div>
           </article>
@@ -80,6 +81,7 @@
             <div id="fare-chart" class="chart" role="img" aria-label="Bar chart comparing average completed fares"></div>
             <div class="chart-legend"><span><i class="legend-blue"></i> Average completed-trip fare</span><span id="fare-sample-sizes"></span></div>
             <div id="fare-table" class="stats-table-wrap"></div>
+            <p class="sample-note">Completed-trip filter: n = 16,827; 3,173 of 20,000 requests were excluded.</p>
           </article>
           <article class="card insight-card highlight-card">
             <span class="insight-icon">$</span><span class="section-kicker">SIGNIFICANT FARE GAP</span>
@@ -111,9 +113,10 @@
           <article class="card insight-card">
             <span class="insight-icon">✓</span><span class="section-kicker">NO SIGNIFICANT ASSOCIATION</span>
             <div class="insight-numbers rate-numbers"><div><strong>14.84%</strong><span>Weekday cancelled</span></div><span class="compare-arrow">vs</span><div><strong>14.79%</strong><span>Weekend cancelled</span></div></div>
-            <div class="test-result"><span>Day type · p-value</span><strong>0.990662</strong></div>
-            <div class="test-result"><span>Time window · p-value</span><strong>0.116673</strong></div>
+            <div class="test-result"><span>Day type · p-value</span><strong>0.991</strong></div>
+            <div class="test-result"><span>Time window · p-value</span><strong>0.117</strong></div>
             <p>Neither chi-square test is statistically significant at the 0.05 level; the small rate differences are descriptive, not evidence of a day-type effect.</p>
+            <p class="sample-note">Both tests compare completed and cancelled rides: n = 19,793; 207 in-progress requests were excluded.</p>
             <div class="next-step"><strong>What to do next</strong><span>Don’t introduce different cancellation policies by day based on these results. Investigate cancellation reasons, wait times, and pickup locations.</span></div>
           </article>
         </div>
@@ -132,7 +135,8 @@
             <div class="model-metric"><span>Mean-only baseline</span><strong>$18.27</strong><small>Baseline MAE</small></div>
           </div>
           <div id="model-table" class="stats-table-wrap"></div>
-          <div class="model-footnote"><span>80/20 split · random state 42</span><span>Predictive association only — not causation</span></div>
+          <div class="model-footnote"><span>80/20 split · random state 42 · test n = 3,366</span><span>Predictive association only — not causation</span></div>
+          <p class="sample-note">Completed-trip filter: n = 16,827; 3,173 requests excluded. Complete-case regression filter: n = 16,827; 0 rows dropped.</p>
           <p class="limitation">Limitation: distance and surge may be measured after a trip or reflect realized values, not information available at quote time. Treat this as retrospective prediction.</p>
           <div class="next-step model-next-step"><strong>What to do next</strong><span>Use this model to understand historical fare patterns, not to quote a future ride. Rebuild and validate it with pre-trip estimates before operational use.</span></div>
         </article>
