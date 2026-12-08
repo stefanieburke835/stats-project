@@ -4,7 +4,20 @@
 
 **Business question:** Do weekday and weekend ride requests, fares, and cancellations differ for Metro Mobility, and how might summary-level demand assumptions affect estimated operations and revenue?  
 **Segment:** All 20,000 Metro Mobility ride requests recorded in `rideshare.db`, with completed-trip-only fare analysis.  
-**Live dashboard:** Run locally with `streamlit run app.py`
+**Interactive website:** Open [site/index.html](./site/index.html) locally or publish it with GitHub Pages.  
+**Python dashboard:** Run locally with `streamlit run app.py`.
+
+## Publish the interactive website with GitHub Pages
+
+The static website is in `site/`; it does not need Python or the RideShare database to run.
+The GitHub Actions workflow at `.github/workflows/pages.yml` publishes only this folder, so the
+database, row-level data, and analysis files are not included in the website artifact.
+
+1. Push this project to a GitHub repository on the `main` branch.
+2. In the repository, open **Settings → Pages** and set the build/deployment source to **GitHub Actions**.
+3. The workflow deploys on each push to `main`. Find the website URL under **Settings → Pages** or in the completed workflow.
+
+The dashboard uses aggregated findings from the project. Its what-if controls recalculate estimates in the browser; they do not alter the actual results or rerun statistical tests.
 
 ## How to re-run this project
 
@@ -31,5 +44,7 @@
 - `analysis/` — Python scripts for statistical tests and models
 - `data/` — small result files read by the dashboard
 - `app.py` — Streamlit dashboard
+- `site/` — GitHub Pages-ready interactive website
+- `.github/workflows/pages.yml` — automated GitHub Pages deployment
 - `AGENTS.md` — standing instructions for your AI coding tool
 - `AI_DISCLOSURE.md` — AI tool used, prompt summary, and AI-built parts

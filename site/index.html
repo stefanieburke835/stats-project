@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f8fc">
+    <meta name="description" content="Metro Mobility RideShare analytics and interactive what-if scenario dashboard.">
+    <title>Metro Mobility | RideShare Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="dashboard.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#overview" aria-label="Metro Mobility dashboard home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span><strong>Metro Mobility</strong><small>RIDESHARE ANALYTICS</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#demand">Demand</a>
+        <a href="#fares">Fares</a>
+        <a href="#cancellations">Cancellations</a>
+        <a href="#prediction">Prediction</a>
+        <a class="nav-cta" href="#scenario">What-if model <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="overview">
+        <div>
+          <div class="eyebrow"><span class="live-dot"></span> BUSINESS INTELLIGENCE · 2022—2024</div>
+          <h1>Ride patterns,<br><span>made clearer.</span></h1>
+          <p>Explore how demand, fares, and cancellations vary across the week — then model what could happen if assumptions change.</p>
+        </div>
+        <div class="hero-aside">
+          <span class="hero-icon" aria-hidden="true">↗</span>
+          <p>20,000 ride requests<br><strong>4 analytical perspectives</strong></p>
+          <span class="hero-footnote">Source: Metro Mobility ride records</span>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="actual-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">01 / THE BIG PICTURE</span><h2 id="actual-title">Actual data</h2></div>
+          <span class="data-badge"><span></span> VERIFIED DATA</span>
+        </div>
+        <div class="kpi-grid" id="actual-kpis"></div>
+      </section>
+
+      <section class="section" id="demand">
+        <div class="section-heading">
+          <div><span class="section-kicker">02 / BRANCH ONE</span><h2>Ride demand</h2></div>
+          <p class="section-question">Do weekday and weekend requests differ?</p>
+        </div>
+        <div class="analysis-grid">
+          <article class="card chart-card">
+            <div class="card-heading"><div><h3>Average requests per day</h3><p>Daily average with total requests shown below</p></div><span class="chart-icon">↗</span></div>
+            <div id="demand-chart" class="chart" role="img" aria-label="Bar chart comparing average requests per weekday and weekend day"></div>
+            <div class="chart-legend"><span><i class="legend-blue"></i> Average ride requests</span><span>Weekdays 650 days · Weekends 261 days</span></div>
+            <div id="demand-table" class="stats-table-wrap"></div>
+          </article>
+          <article class="card insight-card">
+            <span class="insight-icon">≈</span><span class="section-kicker">NO SIGNIFICANT DIFFERENCE</span>
+            <div class="insight-numbers"><div><strong>22.04</strong><span>Weekday avg.</span></div><span class="compare-arrow">vs</span><div><strong>21.73</strong><span>Weekend avg.</span></div></div>
+            <div class="test-result"><span>Welch’s t-test</span><strong>p = 0.367</strong></div>
+            <p>The data does not show a statistically significant difference in average daily requests. The observed averages are close.</p>
+            <div class="next-step"><strong>What to do next</strong><span>Don’t shift driver capacity based on weekday versus weekend alone. Check demand by hour and pickup area to find more actionable peaks.</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="fares">
+        <div class="section-heading">
+          <div><span class="section-kicker">03 / BRANCH TWO</span><h2>Average fares</h2></div>
+          <p class="section-question">Do completed-trip fares vary by day type?</p>
+        </div>
+        <div class="analysis-grid">
+          <article class="card chart-card">
+            <div class="card-heading"><div><h3>Average fare by day type</h3><p>Completed trips only · U.S. dollars</p></div><span class="chart-icon">$</span></div>
+            <div id="fare-chart" class="chart" role="img" aria-label="Bar chart comparing average completed fares"></div>
+            <div class="chart-legend"><span><i class="legend-blue"></i> Average completed-trip fare</span><span id="fare-sample-sizes"></span></div>
+            <div id="fare-table" class="stats-table-wrap"></div>
+          </article>
+          <article class="card insight-card highlight-card">
+            <span class="insight-icon">$</span><span class="section-kicker">SIGNIFICANT FARE GAP</span>
+            <div class="big-difference" id="fare-difference"></div>
+            <div class="test-result"><span>Welch’s t-test</span><strong>p &lt; 0.001</strong></div>
+            <p>Weekday completed trips had the higher average fare. This is an association, not evidence that day type causes higher fares.</p>
+            <div class="mini-stat"><strong>33.46%</strong><span>of completed trips had fares above $40</span></div>
+            <div class="next-step"><strong>What to do next</strong><span>Compare fares after accounting for distance and surge. Test any pricing change as a controlled experiment before adopting it.</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="cancellations">
+        <div class="section-heading">
+          <div><span class="section-kicker">04 / BRANCH THREE</span><h2>Cancellations</h2></div>
+          <p class="section-question">Are cancellation patterns linked to day or time?</p>
+        </div>
+        <div class="analysis-grid">
+          <article class="card chart-card">
+            <div class="card-heading"><div><h3>Trip outcomes by day type</h3><p>Share of requests in each status group</p></div><span class="chart-icon">◒</span></div>
+            <div id="status-chart" class="chart" role="img" aria-label="Stacked bar chart showing completed, cancelled, and in-progress trip shares by day type"></div>
+            <div class="chart-legend">
+              <span><i class="legend-blue"></i> Completed</span>
+              <span><i class="legend-coral"></i> Cancelled</span>
+              <span><i class="legend-gray"></i> In progress</span>
+            </div>
+            <div id="cancellation-table" class="stats-table-wrap"></div>
+          </article>
+          <article class="card insight-card">
+            <span class="insight-icon">✓</span><span class="section-kicker">NO SIGNIFICANT ASSOCIATION</span>
+            <div class="insight-numbers rate-numbers"><div><strong>14.84%</strong><span>Weekday cancelled</span></div><span class="compare-arrow">vs</span><div><strong>14.79%</strong><span>Weekend cancelled</span></div></div>
+            <div class="test-result"><span>Day type · p-value</span><strong>0.990662</strong></div>
+            <div class="test-result"><span>Time window · p-value</span><strong>0.116673</strong></div>
+            <p>Neither chi-square test is statistically significant at the 0.05 level; the small rate differences are descriptive, not evidence of a day-type effect.</p>
+            <div class="next-step"><strong>What to do next</strong><span>Don’t introduce different cancellation policies by day based on these results. Investigate cancellation reasons, wait times, and pickup locations.</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="prediction">
+        <div class="section-heading">
+          <div><span class="section-kicker">05 / BRANCH FOUR</span><h2>Fare prediction</h2></div>
+          <p class="section-question">How closely can trip characteristics predict fares?</p>
+        </div>
+        <article class="card model-card">
+          <div class="model-intro"><span class="section-kicker">RETROSPECTIVE MODEL · LINEAR REGRESSION</span><h3>More useful than a mean-only estimate.</h3><p>Test-set performance on completed trips, using distance, surge multiplier, day type, and pickup zone.</p></div>
+          <div class="model-metrics">
+            <div class="model-metric"><span>R²</span><strong>0.879</strong><small>Model fit</small></div>
+            <div class="model-metric"><span>Mean absolute error</span><strong>$5.76</strong><small>Regression model</small></div>
+            <div class="model-metric"><span>Mean-only baseline</span><strong>$18.27</strong><small>Baseline MAE</small></div>
+          </div>
+          <div id="model-table" class="stats-table-wrap"></div>
+          <div class="model-footnote"><span>80/20 split · random state 42</span><span>Predictive association only — not causation</span></div>
+          <p class="limitation">Limitation: distance and surge may be measured after a trip or reflect realized values, not information available at quote time. Treat this as retrospective prediction.</p>
+          <div class="next-step model-next-step"><strong>What to do next</strong><span>Use this model to understand historical fare patterns, not to quote a future ride. Rebuild and validate it with pre-trip estimates before operational use.</span></div>
+        </article>
+      </section>
+
+      <section class="scenario-section" id="scenario">
+        <div class="scenario-top">
+          <div><span class="section-kicker">06 / PLAN AHEAD</span><h2>What if demand changes?</h2><p>Adjust assumptions and see how estimated trips, cancellations, and fare revenue respond.</p></div>
+          <button type="button" class="reset-button" id="reset-scenario"><span aria-hidden="true">↻</span> Reset to actual</button>
+        </div>
+        <div class="scenario-layout">
+          <form class="card scenario-controls" id="scenario-form" novalidate>
+            <div class="scenario-group">
+              <div class="group-title"><span class="group-dot weekday-dot"></span><h3>Weekday assumptions</h3></div>
+              <label>Ride requests<input id="weekday-requests" type="number" min="0" step="1" value="14329"></label>
+              <label>Completion rate <output id="weekday-completion-output">84.18%</output><input id="weekday-completion" type="range" min="0" max="100" step="0.01" value="84.18"></label>
+              <label>Cancellation rate <output id="weekday-cancellation-output">14.84%</output><input id="weekday-cancellation" type="range" min="0" max="100" step="0.01" value="14.84"></label>
+              <label>Average fare ($)<input id="weekday-fare" type="number" min="0" step="0.01" value="37.52"></label>
+            </div>
+            <div class="scenario-group">
+              <div class="group-title"><span class="group-dot weekend-dot"></span><h3>Weekend assumptions</h3></div>
+              <label>Ride requests<input id="weekend-requests" type="number" min="0" step="1" value="5671"></label>
+              <label>Completion rate <output id="weekend-completion-output">84.02%</output><input id="weekend-completion" type="range" min="0" max="100" step="0.01" value="84.02"></label>
+              <label>Cancellation rate <output id="weekend-cancellation-output">14.79%</output><input id="weekend-cancellation" type="range" min="0" max="100" step="0.01" value="14.79"></label>
+              <label>Average fare ($)<input id="weekend-fare" type="number" min="0" step="0.01" value="31.91"></label>
+            </div>
+            <p id="scenario-error" class="validation-message" role="alert" hidden></p>
+          </form>
+          <div class="scenario-results">
+            <div class="scenario-label"><span class="scenario-live"></span> HYPOTHETICAL SCENARIO <span class="scenario-note">Not observed actuals</span></div>
+            <div class="scenario-kpis" id="scenario-kpis"></div>
+            <article class="card scenario-chart-card">
+              <div class="card-heading"><div><h3>Estimated trip outcomes</h3><p>Completed, cancelled, and in-progress estimates</p></div></div>
+              <div id="scenario-status-chart" class="chart scenario-chart" role="img" aria-label="Scenario estimate stacked status chart"></div>
+              <div class="chart-legend"><span><i class="legend-blue"></i> Completed</span><span><i class="legend-coral"></i> Cancelled</span><span><i class="legend-gray"></i> In progress</span></div>
+              <div id="scenario-table" class="stats-table-wrap"></div>
+            </article>
+            <div class="scenario-chart-grid">
+              <article class="card scenario-chart-card"><div class="card-heading"><div><h3>Estimated fare revenue</h3><p>By day type</p></div></div><div id="scenario-revenue-chart" class="chart compact-chart" role="img" aria-label="Scenario estimate fare revenue comparison"></div></article>
+              <article class="card scenario-chart-card"><div class="card-heading"><div><h3>Ride requests</h3><p>Requests and daily average</p></div></div><div id="scenario-demand-chart" class="chart compact-chart" role="img" aria-label="Scenario estimate ride request comparison"></div></article>
+            </div>
+            <p class="scenario-caveat">Scenario estimates assume the rates and fares you set remain constant. Summary-level inputs do not rerun significance tests or retrain the regression model.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer"><a class="brand footer-brand" href="#overview"><span class="brand-mark">M</span><span><strong>Metro Mobility</strong><small>RIDESHARE ANALYTICS</small></span></a><span>BUS 310 · Course analysis project</span><a href="#overview">Back to top ↑</a></footer>
+    </main>
+  </body>
+</html>
